@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="照片在浏览器本地自动抠像，添加横纵白色网格并导出 PNG。打开网页即有示例和三步教程。">
+  <meta name="theme-color" content="#f8f9f6">
+  <title>破框 · Photo Breakout</title>
+  <link rel="canonical" href="https://xiaosang.cc/photo-breakout/">
+  <link rel="icon" href="./icon.png" type="image/png">
+  <link rel="stylesheet" href="./src/style.css">
+  <link rel="stylesheet" href="./src/workbench.css">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="e01c9f78-4607-4e60-b01c-77c8190b12b4"></script>
+</head>
+<body data-workbench>
+  <div id="stage" data-version="v__APP_VERSION__"></div>
+  <div id="status" class="status" role="status" hidden></div>
+  <div id="drop-hint" class="drop-hint" hidden data-i18n="dropHint">松开即可导入照片</div>
+  <input type="file" id="local-file" accept="image/*" multiple hidden>
+  <dialog id="guide-dialog" aria-labelledby="guide-title">
+    <div class="dialog-head">
+      <h2 id="guide-title" data-i18n="guideTitle">三步做一张破框图</h2>
+      <form method="dialog"><button class="btn" data-i18n="close" data-i18n-aria="closeGuide" aria-label="关闭教程">关闭</button></form>
+    </div>
+    <ol class="guide-steps">
+      <li>
+        <img src="./sample/snow.jpg" data-i18n-alt="altOriginal" alt="还没加网格的原图" width="240" height="240" loading="lazy">
+        <strong data-i18n="step1Title">1. 导入照片</strong>
+        <p data-i18n="step1Body">选一张或多张人像照片。</p>
+      </li>
+      <li>
+        <img src="./sample/guide-mask.webp" data-i18n-alt="altMask" alt="绿色覆盖已选中的人物" width="240" height="240" loading="lazy">
+        <strong data-i18n="step2Title">2. 调整效果</strong>
+        <p data-i18n="step2Body">识别人物后会直接显示网格。可调格数，也可在「抠图」中修整。</p>
+      </li>
+      <li>
+        <img src="./sample/guide-result.webp" data-i18n-alt="altResult" alt="人物挡在白色网格前的成品" width="240" height="240" loading="lazy">
+        <strong data-i18n="step3Title">3. 保存成品</strong>
+        <p data-i18n="step3Body">确认网格效果后，点「导出」。</p>
+      </li>
+    </ol>
+    <div class="guide-footer">
+      <p class="subtle" data-i18n="localNote">在本机处理 · 历史保存在此浏览器</p>
+      <button class="btn primary" type="button" data-guide-import data-i18n="guideImport">导入我的照片</button>
+    </div>
+  </dialog>
+  <dialog id="compare-dialog" aria-labelledby="compare-dialog-title">
+    <div class="dialog-head">
+      <h2 id="compare-dialog-title" data-i18n="sideBySideTitle">并排对比</h2>
+      <form method="dialog"><button class="btn" data-i18n="close" data-i18n-aria="closeSideBySide" aria-label="关闭并排对比">关闭</button></form>
+    </div>
+    <p class="subtle compare-dialog-hint" data-i18n="sideBySideHint">左边是原图，右边是处理后的效果。</p>
+    <div class="compare-grid" data-side-by-side-preview>
+      <figure class="compare-figure">
+        <div class="compare-frame"><canvas id="compare-original-canvas" role="img" data-i18n-aria="sideBySideOriginalPreview" aria-label="原图预览"></canvas></div>
+        <figcaption data-i18n="sideBySideOriginal">原图</figcaption>
+      </figure>
+      <figure class="compare-figure">
+        <div class="compare-frame"><canvas id="compare-result-canvas" role="img" data-i18n-aria="sideBySideResultPreview" aria-label="处理后效果预览"></canvas></div>
+        <figcaption data-i18n="sideBySideResult">处理后</figcaption>
+      </figure>
+    </div>
+  </dialog>
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <div class="dialog-head">
+      <h2 id="share-title" data-i18n="shareTitle">分享破框</h2>
+      <form method="dialog"><button class="btn" data-i18n="close" data-i18n-aria="closeShare" aria-label="关闭分享">关闭</button></form>
+    </div>
+    <div class="share-preview"><canvas width="1080" height="1160" role="img" data-i18n-aria="shareCanvasLabel" aria-label="破框三步功能示例和二维码" hidden></canvas></div>
+    <input class="share-link" type="url" readonly data-i18n-aria="shareLinkLabel" aria-label="工具链接">
+    <div class="dialog-actions">
+      <button class="btn" type="button" data-share="copy" data-i18n="copyLink">复制链接</button>
+      <button class="btn primary" type="button" data-share="download" data-i18n="downloadCard" disabled>下载卡片</button>
+      <button class="btn" type="button" data-share="native" data-i18n="systemShare" hidden>系统分享</button>
+    </div>
+    <p class="subtle share-status" role="status"></p>
+  </dialog>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
